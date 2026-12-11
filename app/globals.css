@@ -1,26 +1,178 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-orbitron: var(--font-orbitron-face), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background: #000;
+  color: #fff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+.font-orbitron {
+  font-family: var(--font-orbitron);
+}
+
+.neon-text {
+  text-shadow: 0 0 6px currentColor, 0 0 18px currentColor;
+}
+
+/* Panels ----------------------------------------------------------------- */
+.panel {
+  --panel-rgb: 74, 222, 128;
+  position: relative;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(var(--panel-rgb), 0.35);
+  background: linear-gradient(135deg, rgba(var(--panel-rgb), 0.1), rgba(var(--panel-rgb), 0.03)), rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 0 18px rgba(var(--panel-rgb), 0.08), 0 0 16px rgba(var(--panel-rgb), 0.12);
+  backdrop-filter: blur(8px);
+}
+.panel-red {
+  --panel-rgb: 248, 113, 113;
+}
+.panel-blue {
+  --panel-rgb: 96, 165, 250;
+}
+.panel-yellow {
+  --panel-rgb: 250, 204, 21;
+}
+
+/* Buttons ---------------------------------------------------------------- */
+.btn {
+  --btn-rgb: 74, 222, 128;
+  font-family: var(--font-orbitron);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 0.5rem;
+  border: 2px solid rgb(var(--btn-rgb));
+  color: rgb(var(--btn-rgb));
+  background: rgba(var(--btn-rgb), 0.15);
+  transition: transform 0.15s, background 0.15s, opacity 0.15s;
+  touch-action: manipulation;
+}
+.btn:hover:not(:disabled) {
+  background: rgba(var(--btn-rgb), 0.28);
+}
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.btn-green {
+  --btn-rgb: 74, 222, 128;
+}
+.btn-red {
+  --btn-rgb: 248, 113, 113;
+}
+.btn-blue {
+  --btn-rgb: 96, 165, 250;
+}
+.btn-yellow {
+  --btn-rgb: 250, 204, 21;
+}
+
+.input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0.75rem 1rem;
+  font-size: 1rem; /* ≥16px stops iOS zooming on focus */
+  outline: none;
+}
+.input:focus {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Effects ---------------------------------------------------------------- */
+.scanlines {
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes countdown {
+  from {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  30% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+}
+.animate-countdown {
+  animation: countdown 1s ease-out both;
+}
+
+@keyframes floater {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+  15% {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}
+.animate-floater {
+  animation: floater 1.1s ease-out both;
+}
+
+@keyframes muzzle {
+  from {
+    background: rgba(255, 240, 200, 0.28);
+  }
+  to {
+    background: transparent;
+  }
+}
+.animate-muzzle {
+  animation: muzzle 0.12s ease-out both;
+}
+
+@keyframes hurt {
+  from {
+    box-shadow: inset 0 0 120px 40px rgba(220, 38, 38, 0.85);
+  }
+  to {
+    box-shadow: inset 0 0 0 0 rgba(220, 38, 38, 0);
+  }
+}
+.animate-hurt {
+  animation: hurt 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-countdown,
+  .animate-floater {
+    animation-duration: 0.01s;
+  }
 }
